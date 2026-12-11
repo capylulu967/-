@@ -5,647 +5,584 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>今天也没飞升·信息</title>
     <style>
-        /* 全局样式与浅红色系配色 */
+        /* 基础样式与浅红色系配色 */
         :root {
-            --bg-color: #fcf6f9;
-            --main-text: #6b4a5b;
-            --border-color: #d4b5cf; /* 类似图片中的浅紫红边框 */
-            --btn-bg: #f9ebf2;
-            --btn-active: #eab7d0;
-            --btn-hover: #f3d6e5;
-            --card-bg: #ffffff;
+            --bg-color: #fdf5f6; /* 整体浅红背景 */
+            --panel-bg: #ffffff; /* 面板白底 */
+            --border-color: #dcb2bc; /* 边框浅红 */
+            --text-color: #5c3a41; /* 深红灰文字 */
+            --btn-bg: #f4d2d9; /* 按钮浅红 */
+            --btn-active: #e8aebc; /* 按钮激活红 */
+            --input-bg: #fafafa;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', '楷体', 'Microsoft YaHei', sans-serif;
+            font-family: "KaiTi", "楷体", "STKaiti", serif; /* 尽量贴近图片的字体风格 */
         }
 
         body {
             background-color: var(--bg-color);
-            color: var(--main-text);
-            padding: 15px;
-            font-size: 14px; /* 全局字体调小 */
-            line-height: 1.5;
-            -webkit-tap-highlight-color: transparent;
+            color: var(--text-color);
+            font-size: 13px;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
         }
 
+        /* 限制最大宽度，适配电脑端 */
         .container {
-            max-width: 600px; /* 稍微限制最大宽度，避免电脑上太宽 */
-            margin: 0 auto;
+            width: 100%;
+            max-width: 500px;
         }
 
-        /* 标题 */
-        h1 {
+        /* 顶部标题 */
+        .header-title {
             text-align: center;
-            font-size: 20px; /* 字体调小 */
-            margin-bottom: 15px;
-            font-weight: normal;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 8px 0 15px 0;
             letter-spacing: 2px;
         }
 
-        /* 顶部三大按钮区域 */
-        .nav-buttons {
+        /* 导航按钮区 */
+        .nav-tabs {
             display: flex;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
-        .nav-buttons button {
+        .nav-btn {
             flex: 1;
-            padding: 10px 0;
-            background-color: var(--btn-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 10px;
-            color: var(--main-text);
-            font-size: 15px; /* 字体调小 */
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 2px 4px rgba(212, 181, 207, 0.2);
-        }
-
-        .nav-buttons button:hover, .nav-buttons button.active {
-            background-color: var(--btn-active);
-            transform: translateY(-1px);
-        }
-
-        /* 表单区域 */
-        .section {
-            display: none;
-            background: var(--card-bg);
-            padding: 15px;
-            border-radius: 12px;
+            padding: 8px 0; /* 高度调小 */
+            text-align: center;
+            background-color: var(--panel-bg);
             border: 1px solid var(--border-color);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            margin-bottom: 20px;
-            animation: fadeIn 0.3s ease-in-out;
+            border-radius: 8px;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
         }
 
-        .section.active {
+        .nav-btn.active {
+            background-color: var(--btn-active);
+            border-color: var(--btn-active);
+            color: #fff;
+        }
+
+        /* 面板基础样式 */
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px; /* 面板内边距调小 */
+            margin-bottom: 15px;
+            display: none; /* 默认隐藏，由JS控制显示 */
+        }
+
+        .panel.active {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* 输入框组 */
+        /* 表单组样式 */
         .form-group {
-            margin-bottom: 12px;
+            margin-bottom: 10px; /* 间距调小 */
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 5px;
-            font-size: 14px;
+            margin-bottom: 4px;
+            font-size: 13px;
         }
 
-        /* 圆角输入框 */
-        input[type="text"], input[type="number"] {
+        .form-control {
             width: 100%;
-            padding: 10px 12px;
-            border: 2px solid var(--border-color);
-            border-radius: 10px;
-            font-size: 14px; /* 字体调小 */
-            color: var(--main-text);
+            padding: 6px 10px; /* 输入框高度调小 */
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            font-size: 13px;
             outline: none;
-            background-color: #fefefe;
-            transition: border-color 0.3s;
         }
 
-        input[type="text"]:focus, input[type="number"]:focus {
-            border-color: #c99cb8;
-        }
-        
-        input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
-        }
-        input[type=number] {
-            -moz-appearance: textfield;
+        .form-control:focus {
+            border-color: var(--btn-active);
         }
 
-        /* 储物袋网格布局 */
-        .inventory-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-        }
-
-        /* 种族选择按钮 */
+        /* 种族选择按钮组 */
         .race-group {
             display: flex;
-            gap: 6px;
-            justify-content: space-between;
+            gap: 8px;
+            margin-top: 4px;
         }
-
-        .race-option {
+        
+        .race-btn {
             flex: 1;
-            position: relative;
-        }
-
-        .race-option input[type="radio"] {
-            display: none;
-        }
-
-        .race-option label {
-            display: block;
+            padding: 6px 0; /* 种族按钮高度调小 */
             text-align: center;
-            padding: 10px 0;
-            border: 2px solid var(--border-color);
-            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--panel-bg);
             cursor: pointer;
-            font-size: 15px; /* 字体调小 */
-            background-color: #fefefe;
-            transition: all 0.2s;
-            margin-bottom: 0;
+            font-size: 13px;
         }
 
-        .race-option input[type="radio"]:checked + label {
+        .race-btn.selected {
             background-color: var(--btn-active);
-            border-color: #c99cb8;
-            color: #4a2c3d;
-            font-weight: bold;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+            color: #fff;
+            border-color: var(--btn-active);
+        }
+
+        /* 储物袋输入框 */
+        .storage-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px; /* 储物袋项间距调小 */
         }
 
         /* 提交按钮 */
         .submit-btn {
             width: 100%;
-            padding: 12px;
-            background-color: #eab7d0;
-            color: #fff;
+            padding: 8px; /* 提交按钮高度调小 */
+            background-color: var(--btn-active);
+            color: white;
             border: none;
-            border-radius: 10px;
-            font-size: 16px; /* 字体调小 */
+            border-radius: 6px;
+            font-size: 15px;
+            margin-top: 12px;
             cursor: pointer;
-            margin-top: 10px;
-            box-shadow: 0 4px 6px rgba(234, 183, 208, 0.4);
-            transition: background 0.2s;
-            -webkit-appearance: none; /* 修复苹果端按钮样式丢失 */
         }
 
         .submit-btn:active {
-            background-color: #d89cb9;
-            transform: translateY(1px);
+            opacity: 0.8;
         }
 
-        /* 信息榜区域 */
-        .leaderboard {
-            background: var(--card-bg);
-            padding: 15px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-        }
-
-        .leaderboard h2 {
-            font-size: 18px; /* 字体调小 */
-            text-align: center;
-            margin-bottom: 12px;
-            font-weight: normal;
-            border-bottom: 2px dashed var(--border-color);
-            padding-bottom: 8px;
-        }
-
-        .record-card {
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 10px;
-            margin-bottom: 10px;
-            background-color: var(--bg-color);
-        }
-
-        .record-header {
+        /* 加减组件 (用于变更页面) */
+        .step-control {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 6px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 4px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--input-bg);
         }
 
-        .record-name {
+        .step-btn {
+            width: 40px;
+            padding: 6px 0; /* 加减按钮高度调小 */
+            text-align: center;
+            background-color: var(--btn-bg);
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--text-color);
+        }
+
+        .step-btn:active {
+            background-color: var(--btn-active);
+            color: white;
+        }
+
+        .step-input {
+            flex: 1;
+            border: none;
+            text-align: center;
+            background: transparent;
+            font-size: 13px;
+            color: var(--text-color);
+            outline: none;
+            padding: 0; /* 移除默认内边距 */
+        }
+
+        /* 信息栏列表 */
+        .list-panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            min-height: 150px;
+        }
+
+        .list-title {
+            text-align: center;
             font-size: 16px;
             font-weight: bold;
-            color: #59334a;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border-color);
+            margin-bottom: 10px;
         }
 
-        .record-race {
-            background: var(--btn-active);
-            padding: 1px 8px;
-            border-radius: 12px;
-            font-size: 12px;
-        }
-
-        .record-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            font-size: 13px;
-        }
-
-        .record-inventory {
-            margin-top: 5px;
-            font-size: 12px;
-            color: #8a6379;
-            background: #fff;
-            padding: 4px 6px;
-            border-radius: 6px;
-            border: 1px dashed var(--border-color);
-        }
-
-        /* 空状态提示 */
         .empty-tip {
             text-align: center;
-            color: #b39baa;
-            padding: 15px 0;
-            font-size: 14px;
+            color: #999;
+            margin-top: 40px;
+            font-style: italic;
         }
 
-        /* 移动端适配 */
-        @media (max-width: 480px) {
-            .inventory-grid {
-                grid-template-columns: 1fr;
-            }
+        .user-card {
+            border-bottom: 1px solid #f0e6e8;
+            padding: 8px 0; /* 卡片上下间距调小 */
         }
+
+        .user-card:last-child {
+            border-bottom: none;
+        }
+
+        .user-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: #8a4d5a;
+        }
+
+        .user-realm {
+            color: #b05b6e;
+        }
+
+        .user-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .user-storage {
+            font-size: 12px;
+            color: #888;
+        }
+
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>今天也没飞升·信息</h1>
+    <div class="header-title">今天也没飞升·信息</div>
 
-    <!-- 顶部导航 -->
-    <div class="nav-buttons">
-        <button type="button" onclick="switchTab('add')" id="btn-add" class="active">录入</button>
-        <button type="button" onclick="switchTab('edit')" id="btn-edit">变更</button>
-        <button type="button" onclick="switchTab('delete')" id="btn-delete">清除</button>
+    <!-- 导航按钮 -->
+    <div class="nav-tabs">
+        <div class="nav-btn active" onclick="switchTab('add')">录入</div>
+        <div class="nav-btn" onclick="switchTab('change')">变更</div>
+        <div class="nav-btn" onclick="switchTab('delete')">清除</div>
     </div>
 
-    <!-- 1. 录入界面 -->
-    <div id="section-add" class="section active">
+    <!-- 1. 录入面板 -->
+    <div id="panel-add" class="panel active">
         <div class="form-group">
             <label>姓名</label>
-            <input type="text" id="add-name" placeholder="请输入道号或姓名">
+            <input type="text" id="add-name" class="form-control" placeholder="请输入道号或姓名">
         </div>
         <div class="form-group">
             <label>修为值</label>
-            <input type="number" id="add-cultivation" min="0" step="1" placeholder="请输入修为值（≥0的整数）">
+            <input type="number" id="add-cultivation" class="form-control" placeholder="请输入修为值（≥0的整数）">
         </div>
         <div class="form-group">
             <label>灵石</label>
-            <input type="number" id="add-spirit" min="0" step="1" placeholder="请输入灵石数量（≥0的整数）">
+            <input type="number" id="add-stone" class="form-control" placeholder="请输入灵石数量（≥0的整数）">
         </div>
-        
         <div class="form-group">
             <label>储物袋</label>
-            <div class="inventory-grid">
-                <input type="number" id="add-juqi" min="0" step="1" value="0" placeholder="聚气丹数量">
-                <input type="number" id="add-shuangbei" min="0" step="1" value="0" placeholder="双倍卡数量">
-                <input type="number" id="add-huiling" min="0" step="1" value="0" placeholder="回灵散数量">
-                <input type="number" id="add-hudao" min="0" step="1" value="0" placeholder="护道符数量">
+            <div class="storage-group">
+                <input type="number" id="add-item1" class="form-control" placeholder="聚气丹数量 (默认0)" value="0">
+                <input type="number" id="add-item2" class="form-control" placeholder="双倍卡数量 (默认0)" value="0">
+                <input type="number" id="add-item3" class="form-control" placeholder="回灵散数量 (默认0)" value="0">
+                <input type="number" id="add-item4" class="form-control" placeholder="护道符数量 (默认0)" value="0">
             </div>
         </div>
-
         <div class="form-group">
             <label>种族</label>
-            <div class="race-group">
-                <div class="race-option">
-                    <input type="radio" id="race-ren" name="race" value="人族" checked>
-                    <label for="race-ren">人族</label>
-                </div>
-                <div class="race-option">
-                    <input type="radio" id="race-yao" name="race" value="妖族">
-                    <label for="race-yao">妖族</label>
-                </div>
-                <div class="race-option">
-                    <input type="radio" id="race-gui" name="race" value="鬼族">
-                    <label for="race-gui">鬼族</label>
-                </div>
-                <div class="race-option">
-                    <input type="radio" id="race-mo" name="race" value="魔族">
-                    <label for="race-mo">魔族</label>
-                </div>
+            <div class="race-group" id="add-race-group">
+                <div class="race-btn selected" onclick="selectRace('add', '人族')">人族</div>
+                <div class="race-btn" onclick="selectRace('add', '妖族')">妖族</div>
+                <div class="race-btn" onclick="selectRace('add', '鬼族')">鬼族</div>
+                <div class="race-btn" onclick="selectRace('add', '魔族')">魔族</div>
             </div>
         </div>
-
-        <!-- 改为 type="button" 并绑定 onclick，防止浏览器默认表单拦截 -->
-        <button type="button" class="submit-btn" onclick="handleAdd()">确认录入</button>
+        <button class="submit-btn" onclick="submitAdd()">确认录入</button>
     </div>
 
-    <!-- 2. 变更界面 -->
-    <div id="section-edit" class="section">
+    <!-- 2. 变更面板 -->
+    <div id="panel-change" class="panel">
         <div class="form-group">
-            <label>要变更的姓名</label>
-            <input type="text" id="edit-search-name" placeholder="请输入需要修改的姓名">
+            <label>姓名 (必填，用于定位)</label>
+            <input type="text" id="change-name" class="form-control" placeholder="请输入要修改的姓名">
         </div>
-        <button type="button" class="submit-btn" onclick="searchForEdit()" style="margin-bottom: 15px;">查找此人</button>
         
-        <!-- 找到后显示修改表单 -->
-        <div id="form-edit" style="display: none; border-top: 1px dashed var(--border-color); padding-top: 15px;">
-            <div class="form-group">
-                <label>修改姓名 (留空则不修改)</label>
-                <input type="text" id="edit-name" placeholder="输入新姓名">
-            </div>
-            <div class="form-group">
-                <label>修改修为值</label>
-                <input type="number" id="edit-cultivation" min="0" step="1">
-            </div>
-            <div class="form-group">
-                <label>修改灵石</label>
-                <input type="number" id="edit-spirit" min="0" step="1">
-            </div>
-            
-            <div class="form-group">
-                <label>修改储物袋</label>
-                <div class="inventory-grid">
-                    <input type="number" id="edit-juqi" min="0" step="1">
-                    <input type="number" id="edit-shuangbei" min="0" step="1">
-                    <input type="number" id="edit-huiling" min="0" step="1">
-                    <input type="number" id="edit-hudao" min="0" step="1">
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label>修改种族</label>
-                <div class="race-group">
-                    <div class="race-option">
-                        <input type="radio" id="edit-race-ren" name="edit-race" value="人族">
-                        <label for="edit-race-ren">人族</label>
-                    </div>
-                    <div class="race-option">
-                        <input type="radio" id="edit-race-yao" name="edit-race" value="妖族">
-                        <label for="edit-race-yao">妖族</label>
-                    </div>
-                    <div class="race-option">
-                        <input type="radio" id="edit-race-gui" name="edit-race" value="鬼族">
-                        <label for="edit-race-gui">鬼族</label>
-                    </div>
-                    <div class="race-option">
-                        <input type="radio" id="edit-race-mo" name="edit-race" value="魔族">
-                        <label for="edit-race-mo">魔族</label>
-                    </div>
-                </div>
-            </div>
-
-            <button type="button" class="submit-btn" onclick="handleEdit()">保存变更</button>
-        </div>
-    </div>
-
-    <!-- 3. 清除界面 -->
-    <div id="section-delete" class="section">
         <div class="form-group">
-            <label>要清除的姓名</label>
-            <input type="text" id="delete-name" placeholder="请输入需要清除的姓名">
+            <label>修为值变更 (输入正负数或点击加减)</label>
+            <div class="step-control">
+                <button class="step-btn" onclick="stepValue('change-cultivation', -1)">-</button>
+                <input type="number" id="change-cultivation" class="step-input" value="0">
+                <button class="step-btn" onclick="stepValue('change-cultivation', 1)">+</button>
+            </div>
         </div>
-        <button type="button" class="submit-btn" onclick="handleDelete()" style="background-color: #d9534f; box-shadow: 0 4px 6px rgba(217, 83, 79, 0.4);">确认清除</button>
-        <p style="color: #d9534f; font-size: 12px; margin-top: 10px; text-align: center;">注意：该操作不可逆，将彻底抹除该修士的因果。</p>
+
+        <div class="form-group">
+            <label>灵石变更</label>
+            <div class="step-control">
+                <button class="step-btn" onclick="stepValue('change-stone', -1)">-</button>
+                <input type="number" id="change-stone" class="step-input" value="0">
+                <button class="step-btn" onclick="stepValue('change-stone', 1)">+</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>储物袋变更</label>
+            <div class="storage-group">
+                <div class="step-control">
+                    <button class="step-btn" onclick="stepValue('change-item1', -1)">-</button>
+                    <input type="number" id="change-item1" class="step-input" value="0" placeholder="聚气丹增减">
+                    <button class="step-btn" onclick="stepValue('change-item1', 1)">+</button>
+                </div>
+                <div class="step-control">
+                    <button class="step-btn" onclick="stepValue('change-item2', -1)">-</button>
+                    <input type="number" id="change-item2" class="step-input" value="0" placeholder="双倍卡增减">
+                    <button class="step-btn" onclick="stepValue('change-item2', 1)">+</button>
+                </div>
+                <div class="step-control">
+                    <button class="step-btn" onclick="stepValue('change-item3', -1)">-</button>
+                    <input type="number" id="change-item3" class="step-input" value="0" placeholder="回灵散增减">
+                    <button class="step-btn" onclick="stepValue('change-item3', 1)">+</button>
+                </div>
+                <div class="step-control">
+                    <button class="step-btn" onclick="stepValue('change-item4', -1)">-</button>
+                    <input type="number" id="change-item4" class="step-input" value="0" placeholder="护道符增减">
+                    <button class="step-btn" onclick="stepValue('change-item4', 1)">+</button>
+                </div>
+            </div>
+        </div>
+        <button class="submit-btn" onclick="submitChange()">确认变更</button>
     </div>
 
-    <!-- 信息栏 -->
-    <div class="leaderboard">
-        <h2>今天也没飞升·修为榜</h2>
-        <div id="list-container">
+    <!-- 3. 清除面板 -->
+    <div id="panel-delete" class="panel">
+        <div class="form-group">
+            <label>姓名</label>
+            <input type="text" id="delete-name" class="form-control" placeholder="请输入要清除的姓名">
+        </div>
+        <button class="submit-btn" style="background-color: #d88b8b;" onclick="submitDelete()">确认清除</button>
+    </div>
+
+    <!-- 4. 信息栏 (修为榜) -->
+    <div class="list-panel">
+        <div class="list-title">今天也没飞升·修为榜</div>
+        <div id="user-list">
             <div class="empty-tip">暂无修士信息，快去录入吧！</div>
         </div>
     </div>
 </div>
 
 <script>
-    const STORAGE_KEY = 'feisheng_records';
+    // --- 全局状态 ---
+    let records = []; // 存储所有用户数据
+    let currentRaceAdd = '人族'; // 录入默认种族
 
-    // 获取本地数据
-    function getRecords() {
+    // --- 初始化加载数据 ---
+    function loadData() {
         try {
-            const data = localStorage.getItem(STORAGE_KEY);
-            return data ? JSON.parse(data) : [];
+            const data = localStorage.getItem('feisheng_records');
+            if (data) {
+                records = JSON.parse(data);
+            }
         } catch (e) {
             console.error("读取数据失败", e);
-            return [];
+            records = [];
+        }
+        renderList();
+    }
+
+    // --- 保存数据到本地 (永久保存) ---
+    function saveData() {
+        localStorage.setItem('feisheng_records', JSON.stringify(records));
+        renderList();
+    }
+
+    // --- 切换面板 ---
+    function switchTab(tab) {
+        // 按钮样式切换
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // 面板切换
+        document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
+        document.getElementById('panel-' + tab).classList.add('active');
+    }
+
+    // --- 种族选择 ---
+    function selectRace(panel, race) {
+        if (panel === 'add') {
+            currentRaceAdd = race;
+            const group = document.getElementById('add-race-group');
+            group.querySelectorAll('.race-btn').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
         }
     }
 
-    // 保存数据到本地
-    function saveRecords(records) {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-            renderList(); // 保存后立即刷新列表
-        } catch (e) {
-            alert("存储空间不足或浏览器限制，保存失败！");
-        }
+    // --- 加减步进器 ---
+    function stepValue(inputId, step) {
+        const input = document.getElementById(inputId);
+        let val = parseInt(input.value) || 0;
+        input.value = val + step;
     }
 
-    // 切换标签页
-    function switchTab(tabName) {
-        document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.nav-buttons button').forEach(el => el.classList.remove('active'));
-
-        document.getElementById(`section-${tabName}`).classList.add('active');
-        document.getElementById(`btn-${tabName}`).classList.add('active');
-
-        if (tabName === 'edit') {
-            document.getElementById('form-edit').style.display = 'none';
-            document.getElementById('edit-search-name').value = '';
-        }
+    // --- 计算境界逻辑 ---
+    function getRealm(value) {
+        if (value >= 0 && value <= 25) return '炼气初期';
+        if (value > 25 && value <= 50) return '炼气中期';
+        if (value > 50 && value <= 75) return '炼气后期';
+        if (value > 75 && value <= 100) return '炼气巅峰';
+        if (value > 100 && value <= 170) return '筑基初期';
+        if (value > 170 && value <= 240) return '筑基中期';
+        if (value > 240 && value <= 310) return '筑基后期';
+        if (value > 310 && value <= 400) return '筑基巅峰';
+        if (value > 400 && value <= 500) return '金丹初期';
+        if (value > 500 && value <= 600) return '金丹中期';
+        if (value > 600 && value <= 700) return '金丹后期';
+        if (value > 700 && value <= 800) return '金丹巅峰';
+        if (value > 800 && value <= 1000) return '元婴初期';
+        if (value > 1000 && value <= 1300) return '元婴中期';
+        if (value > 1300 && value <= 1600) return '元婴后期';
+        if (value > 1600 && value <= 2000) return '元婴巅峰';
+        return '化神(超纲)'; // 超出2000的保底显示
     }
 
-    // 渲染排行榜（按修为值降序）
+    // --- 渲染修为榜列表 ---
     function renderList() {
-        const records = getRecords();
-        const container = document.getElementById('list-container');
-
+        const listContainer = document.getElementById('user-list');
+        
         if (records.length === 0) {
-            container.innerHTML = '<div class="empty-tip">暂无修士信息，快去录入吧！</div>';
+            listContainer.innerHTML = '<div class="empty-tip">暂无修士信息，快去录入吧！</div>';
             return;
         }
 
+        // 按照修为值从大到小排序
         records.sort((a, b) => b.cultivation - a.cultivation);
 
         let html = '';
-        records.forEach((r, index) => {
-            let invText = [];
-            if (r.inventory.juqi > 0) invText.push(`聚气丹:${r.inventory.juqi}`);
-            if (r.inventory.shuangbei > 0) invText.push(`双倍卡:${r.inventory.shuangbei}`);
-            if (r.inventory.huiling > 0) invText.push(`回灵散:${r.inventory.huiling}`);
-            if (r.inventory.hudao > 0) invText.push(`护道符:${r.inventory.hudao}`);
-            const invStr = invText.length > 0 ? invText.join(' | ') : '空空如也';
-
-            const rankIcon = index < 3 ? '🔥' : '';
-
+        records.forEach(user => {
+            const realm = getRealm(user.cultivation);
             html += `
-                <div class="record-card">
-                    <div class="record-header">
-                        <div class="record-name">${rankIcon} ${index + 1}. ${r.name}</div>
-                        <div class="record-race">${r.race}</div>
+                <div class="user-card">
+                    <div class="user-header">
+                        <span>${user.name} (${user.race})</span>
+                        <span class="user-realm">${realm}</span>
                     </div>
-                    <div class="record-stats">
-                        <div>修为值：<strong style="color:#d1507f;">${r.cultivation}</strong></div>
-                        <div>灵石：${r.spiritStones}</div>
+                    <div class="user-detail">
+                        <span>修为: ${user.cultivation}</span>
+                        <span>灵石: ${user.stone}</span>
                     </div>
-                    <div class="record-inventory">
-                        储物袋：${invStr}
+                    <div class="user-storage">
+                        储物袋: 聚气丹[${user.item1}] 双倍卡[${user.item2}] 回灵散[${user.item3}] 护道符[${user.item4}]
                     </div>
                 </div>
             `;
         });
-
-        container.innerHTML = html;
+        listContainer.innerHTML = html;
     }
 
-    // 安全的数字获取函数
-    function getSafeNumber(id) {
-        let el = document.getElementById(id);
-        if (!el) return 0;
-        let val = parseInt(el.value);
-        return isNaN(val) || val < 0 ? 0 : val;
-    }
-
-    // 录入功能
-    function handleAdd() {
+    // --- 录入功能 ---
+    function submitAdd() {
         const name = document.getElementById('add-name').value.trim();
-        if (!name) return alert("请输入姓名！");
+        if (!name) return alert('请输入姓名！');
 
-        const cultivation = document.getElementById('add-cultivation').value;
-        if (cultivation === "" || isNaN(cultivation) || parseInt(cultivation) < 0) {
-            return alert("请输入正确的修为值（≥0的整数）！");
-        }
-
-        const records = getRecords();
+        // 检查同名
         if (records.some(r => r.name === name)) {
-            return alert("该姓名已存在，请换一个或使用【变更】功能！");
+            return alert('该姓名已存在，请使用变更功能或换个名字！');
         }
 
-        const newRecord = {
-            id: Date.now().toString(),
+        const cultivation = parseInt(document.getElementById('add-cultivation').value) || 0;
+        const stone = parseInt(document.getElementById('add-stone').value) || 0;
+        const item1 = parseInt(document.getElementById('add-item1').value) || 0;
+        const item2 = parseInt(document.getElementById('add-item2').value) || 0;
+        const item3 = parseInt(document.getElementById('add-item3').value) || 0;
+        const item4 = parseInt(document.getElementById('add-item4').value) || 0;
+
+        records.push({
             name: name,
-            cultivation: getSafeNumber('add-cultivation'),
-            spiritStones: getSafeNumber('add-spirit'),
-            inventory: {
-                juqi: getSafeNumber('add-juqi'),
-                shuangbei: getSafeNumber('add-shuangbei'),
-                huiling: getSafeNumber('add-huiling'),
-                hudao: getSafeNumber('add-hudao')
-            },
-            race: document.querySelector('input[name="race"]:checked').value
-        };
+            cultivation: cultivation,
+            stone: stone,
+            item1: item1,
+            item2: item2,
+            item3: item3,
+            item4: item4,
+            race: currentRaceAdd
+        });
 
-        records.push(newRecord);
-        saveRecords(records);
-
-        // 重置表单
+        saveData();
+        alert('录入成功！');
+        
+        // 清空表单
         document.getElementById('add-name').value = '';
         document.getElementById('add-cultivation').value = '';
-        document.getElementById('add-spirit').value = '';
-        document.getElementById('add-juqi').value = '0';
-        document.getElementById('add-shuangbei').value = '0';
-        document.getElementById('add-huiling').value = '0';
-        document.getElementById('add-hudao').value = '0';
-        document.getElementById('race-ren').checked = true;
-
-        alert(`${name} 录入成功！`);
+        document.getElementById('add-stone').value = '';
+        document.getElementById('add-item1').value = '0';
+        document.getElementById('add-item2').value = '0';
+        document.getElementById('add-item3').value = '0';
+        document.getElementById('add-item4').value = '0';
     }
 
-    // 查找并准备变更
-    let currentEditId = null;
+    // --- 变更功能 ---
+    function submitChange() {
+        const name = document.getElementById('change-name').value.trim();
+        if (!name) return alert('请输入要变更的姓名！');
 
-    function searchForEdit() {
-        const name = document.getElementById('edit-search-name').value.trim();
-        if (!name) return alert("请输入要查找的姓名！");
+        const index = records.findIndex(r => r.name === name);
+        if (index === -1) return alert('找不到该修士，请检查姓名！');
 
-        const records = getRecords();
-        const target = records.find(r => r.name === name);
+        const cCul = parseInt(document.getElementById('change-cultivation').value) || 0;
+        const cStone = parseInt(document.getElementById('change-stone').value) || 0;
+        const cItem1 = parseInt(document.getElementById('change-item1').value) || 0;
+        const cItem2 = parseInt(document.getElementById('change-item2').value) || 0;
+        const cItem3 = parseInt(document.getElementById('change-item3').value) || 0;
+        const cItem4 = parseInt(document.getElementById('change-item4').value) || 0;
 
-        if (!target) {
-            alert("查无此人！");
-            document.getElementById('form-edit').style.display = 'none';
-            return;
-        }
+        // 应用变更，并做非负处理(不能减成负数)
+        records[index].cultivation = Math.max(0, records[index].cultivation + cCul);
+        records[index].stone = Math.max(0, records[index].stone + cStone);
+        records[index].item1 = Math.max(0, records[index].item1 + cItem1);
+        records[index].item2 = Math.max(0, records[index].item2 + cItem2);
+        records[index].item3 = Math.max(0, records[index].item3 + cItem3);
+        records[index].item4 = Math.max(0, records[index].item4 + cItem4);
 
-        currentEditId = target.id;
-        
-        document.getElementById('edit-name').value = target.name;
-        document.getElementById('edit-cultivation').value = target.cultivation;
-        document.getElementById('edit-spirit').value = target.spiritStones;
-        document.getElementById('edit-juqi').value = target.inventory.juqi;
-        document.getElementById('edit-shuangbei').value = target.inventory.shuangbei;
-        document.getElementById('edit-huiling').value = target.inventory.huiling;
-        document.getElementById('edit-hudao').value = target.inventory.hudao;
+        saveData();
+        alert('变更成功！');
 
-        const raceRadio = document.querySelector(`input[name="edit-race"][value="${target.race}"]`);
-        if (raceRadio) raceRadio.checked = true;
-
-        document.getElementById('form-edit').style.display = 'block';
+        // 重置变更表单
+        document.getElementById('change-name').value = '';
+        document.getElementById('change-cultivation').value = '0';
+        document.getElementById('change-stone').value = '0';
+        document.getElementById('change-item1').value = '0';
+        document.getElementById('change-item2').value = '0';
+        document.getElementById('change-item3').value = '0';
+        document.getElementById('change-item4').value = '0';
     }
 
-    // 保存变更
-    function handleEdit() {
-        if (!currentEditId) return;
-
-        const records = getRecords();
-        const index = records.findIndex(r => r.id === currentEditId);
-
-        if (index === -1) {
-            alert("数据发生异常，未找到该记录。");
-            return;
-        }
-
-        const newName = document.getElementById('edit-name').value.trim();
-        if (!newName) return alert("姓名不能为空！");
-
-        if (newName !== records[index].name && records.some(r => r.name === newName)) {
-            return alert("新姓名已被其他修士占用！");
-        }
-
-        records[index] = {
-            ...records[index],
-            name: newName,
-            cultivation: getSafeNumber('edit-cultivation'),
-            spiritStones: getSafeNumber('edit-spirit'),
-            inventory: {
-                juqi: getSafeNumber('edit-juqi'),
-                shuangbei: getSafeNumber('edit-shuangbei'),
-                huiling: getSafeNumber('edit-huiling'),
-                hudao: getSafeNumber('edit-hudao')
-            },
-            race: document.querySelector('input[name="edit-race"]:checked').value
-        };
-
-        saveRecords(records);
-        alert("变更成功！");
-        
-        document.getElementById('form-edit').style.display = 'none';
-        document.getElementById('edit-search-name').value = '';
-        currentEditId = null;
-    }
-
-    // 清除功能
-    function handleDelete() {
+    // --- 清除功能 ---
+    function submitDelete() {
         const name = document.getElementById('delete-name').value.trim();
-        if (!name) return alert("请输入要清除的姓名！");
+        if (!name) return alert('请输入要清除的姓名！');
 
-        const records = getRecords();
-        const newRecords = records.filter(r => r.name !== name);
+        const initialLength = records.length;
+        records = records.filter(r => r.name !== name);
 
-        if (records.length === newRecords.length) {
-            return alert("查无此人，请检查姓名是否正确。");
-        }
-
-        if (confirm(`确定要彻底抹除【${name}】的所有信息吗？`)) {
-            saveRecords(newRecords);
+        if (records.length === initialLength) {
+            alert('未找到该修士，请检查姓名！');
+        } else {
+            saveData();
+            alert('已彻底清除该修士的三界信息！');
             document.getElementById('delete-name').value = '';
-            alert("已从榜单中抹除。");
         }
     }
 
-    // 初始化
-    window.onload = () => {
-        renderList();
+    // --- 页面加载完毕后执行 ---
+    window.onload = function() {
+        loadData();
     };
 
 </script>
