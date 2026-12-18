@@ -5,14 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>今天也没飞升·信息</title>
     <style>
-        /* 基础样式与浅红色系配色 */
         :root {
-            --bg-color: #fdf5f6; /* 整体浅红背景 */
-            --panel-bg: #ffffff; /* 面板白底 */
-            --border-color: #dcb2bc; /* 边框浅红 */
-            --text-color: #5c3a41; /* 深红灰文字 */
-            --btn-bg: #f4d2d9; /* 按钮浅红 */
-            --btn-active: #e8aebc; /* 按钮激活红 */
+            --bg-color: #fdf5f6;
+            --panel-bg: #ffffff;
+            --border-color: #dcb2bc;
+            --text-color: #5c3a41;
+            --btn-bg: #f4d2d9;
+            --btn-active: #e8aebc;
             --input-bg: #fafafa;
         }
 
@@ -45,7 +44,6 @@
             letter-spacing: 2px;
         }
 
-        /* 导航按钮区 */
         .nav-tabs {
             display: flex;
             justify-content: space-between;
@@ -72,7 +70,6 @@
             color: #fff;
         }
 
-        /* 面板基础样式 */
         .panel {
             background-color: var(--panel-bg);
             border: 1px solid var(--border-color);
@@ -86,7 +83,6 @@
             display: block;
         }
 
-        /* 表单组样式 */
         .form-group {
             margin-bottom: 10px;
         }
@@ -112,13 +108,12 @@
             border-color: var(--btn-active);
         }
 
-        /* 种族选择按钮组 */
         .race-group {
             display: flex;
             gap: 8px;
             margin-top: 4px;
         }
-        
+
         .race-btn {
             flex: 1;
             padding: 6px 0;
@@ -136,7 +131,6 @@
             border-color: var(--btn-active);
         }
 
-        /* 储物袋输入框 */
         .storage-group {
             display: flex;
             flex-direction: column;
@@ -149,7 +143,6 @@
             margin-left: 4px;
         }
 
-        /* 提交按钮 */
         .submit-btn {
             width: 100%;
             padding: 8px;
@@ -166,7 +159,6 @@
             opacity: 0.8;
         }
 
-        /* 加减组件 (用于变更页面) */
         .step-control {
             display: flex;
             align-items: center;
@@ -203,7 +195,6 @@
             padding: 0;
         }
 
-        /* 信息栏列表 */
         .list-panel {
             background-color: var(--panel-bg);
             border: 1px solid var(--border-color);
@@ -278,14 +269,13 @@
 <div class="container">
     <div class="header-title">今天也没飞升·信息</div>
 
-    <!-- 导航按钮 -->
     <div class="nav-tabs">
         <div class="nav-btn active" onclick="switchTab('add', this)">录入</div>
         <div class="nav-btn" onclick="switchTab('change', this)">变更</div>
         <div class="nav-btn" onclick="switchTab('delete', this)">清除</div>
     </div>
 
-    <!-- 1. 录入面板 -->
+    <!-- 录入 -->
     <div id="panel-add" class="panel active">
         <div class="form-group">
             <label>姓名</label>
@@ -300,7 +290,7 @@
             <input type="number" id="add-stone" class="form-control" placeholder="请输入灵石数量（≥0的整数）">
         </div>
         <div class="form-group">
-            <label>储物袋 <span class="storage-hint">(顺序：聚气丹 / 双倍卡 / 回灵散 / 护道符)</span></label>
+            <label>储物袋 <span class="storage-hint">(聚气丹 / 双倍卡 / 回灵散 / 护道符)</span></label>
             <div class="storage-group">
                 <input type="number" id="add-item1" class="form-control" value="0" min="0">
                 <input type="number" id="add-item2" class="form-control" value="0" min="0">
@@ -320,28 +310,28 @@
         <button class="submit-btn" onclick="submitAdd()">确认录入</button>
     </div>
 
-    <!-- 2. 变更面板 -->
+    <!-- 变更 -->
     <div id="panel-change" class="panel">
         <div class="form-group">
             <label>姓名 (必填，用于定位)</label>
             <input type="text" id="change-name" class="form-control" placeholder="请输入要修改的姓名">
         </div>
-        
+
         <div class="form-group">
             <label>修为值变更 (输入正负数或点击加减)</label>
             <div class="step-control">
-                <button class="step-btn" onclick="stepValue('change-cultivation', -1)">-</button>
+                <button type="button" class="step-btn" onclick="stepValue('change-cultivation', -1)">-</button>
                 <input type="number" id="change-cultivation" class="step-input" value="0">
-                <button class="step-btn" onclick="stepValue('change-cultivation', 1)">+</button>
+                <button type="button" class="step-btn" onclick="stepValue('change-cultivation', 1)">+</button>
             </div>
         </div>
 
         <div class="form-group">
             <label>灵石变更</label>
             <div class="step-control">
-                <button class="step-btn" onclick="stepValue('change-stone', -1)">-</button>
+                <button type="button" class="step-btn" onclick="stepValue('change-stone', -1)">-</button>
                 <input type="number" id="change-stone" class="step-input" value="0">
-                <button class="step-btn" onclick="stepValue('change-stone', 1)">+</button>
+                <button type="button" class="step-btn" onclick="stepValue('change-stone', 1)">+</button>
             </div>
         </div>
 
@@ -349,31 +339,31 @@
             <label>储物袋变更 <span class="storage-hint">(聚气丹 / 双倍卡 / 回灵散 / 护道符)</span></label>
             <div class="storage-group">
                 <div class="step-control">
-                    <button class="step-btn" onclick="stepValue('change-item1', -1)">-</button>
+                    <button type="button" class="step-btn" onclick="stepValue('change-item1', -1)">-</button>
                     <input type="number" id="change-item1" class="step-input" value="0" placeholder="聚气丹增减">
-                    <button class="step-btn" onclick="stepValue('change-item1', 1)">+</button>
+                    <button type="button" class="step-btn" onclick="stepValue('change-item1', 1)">+</button>
                 </div>
                 <div class="step-control">
-                    <button class="step-btn" onclick="stepValue('change-item2', -1)">-</button>
+                    <button type="button" class="step-btn" onclick="stepValue('change-item2', -1)">-</button>
                     <input type="number" id="change-item2" class="step-input" value="0" placeholder="双倍卡增减">
-                    <button class="step-btn" onclick="stepValue('change-item2', 1)">+</button>
+                    <button type="button" class="step-btn" onclick="stepValue('change-item2', 1)">+</button>
                 </div>
                 <div class="step-control">
-                    <button class="step-btn" onclick="stepValue('change-item3', -1)">-</button>
+                    <button type="button" class="step-btn" onclick="stepValue('change-item3', -1)">-</button>
                     <input type="number" id="change-item3" class="step-input" value="0" placeholder="回灵散增减">
-                    <button class="step-btn" onclick="stepValue('change-item3', 1)">+</button>
+                    <button type="button" class="step-btn" onclick="stepValue('change-item3', 1)">+</button>
                 </div>
                 <div class="step-control">
-                    <button class="step-btn" onclick="stepValue('change-item4', -1)">-</button>
+                    <button type="button" class="step-btn" onclick="stepValue('change-item4', -1)">-</button>
                     <input type="number" id="change-item4" class="step-input" value="0" placeholder="护道符增减">
-                    <button class="step-btn" onclick="stepValue('change-item4', 1)">+</button>
+                    <button type="button" class="step-btn" onclick="stepValue('change-item4', 1)">+</button>
                 </div>
             </div>
         </div>
         <button class="submit-btn" onclick="submitChange()">确认变更</button>
     </div>
 
-    <!-- 3. 清除面板 -->
+    <!-- 清除 -->
     <div id="panel-delete" class="panel">
         <div class="form-group">
             <label>姓名</label>
@@ -382,7 +372,7 @@
         <button class="submit-btn" style="background-color: #d88b8b;" onclick="submitDelete()">确认清除</button>
     </div>
 
-    <!-- 4. 信息栏 (修为榜) -->
+    <!-- 修为榜 -->
     <div class="list-panel">
         <div class="list-title">今天也没飞升·修为榜</div>
         <div id="user-list">
@@ -392,11 +382,9 @@
 </div>
 
 <script>
-    // --- 全局状态 ---
-    let records = []; // 存储所有用户数据
-    let currentRaceAdd = '人族'; // 录入默认种族
+    let records = [];
+    let currentRaceAdd = '人族';
 
-    // 境界从低到高的顺序列表，用于比较境界升降
     const realmOrder = [
         '炼气初期', '炼气中期', '炼气后期', '炼气巅峰',
         '筑基初期', '筑基中期', '筑基后期', '筑基巅峰',
@@ -405,12 +393,15 @@
         '化神(超纲)'
     ];
 
-    // --- 初始化加载数据 ---
     function loadData() {
         try {
             const data = localStorage.getItem('feisheng_records');
             if (data) {
                 records = JSON.parse(data);
+                // 兼容旧数据：没有 trend 字段的补上空字符串
+                records.forEach(r => {
+                    if (typeof r.trend !== 'string') r.trend = '';
+                });
             }
         } catch (e) {
             console.error("读取数据失败", e);
@@ -419,13 +410,11 @@
         renderList();
     }
 
-    // --- 保存数据到本地 (永久保存) ---
     function saveData() {
         localStorage.setItem('feisheng_records', JSON.stringify(records));
         renderList();
     }
 
-    // --- 切换面板 ---
     function switchTab(tab, el) {
         document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
         if (el) el.classList.add('active');
@@ -434,7 +423,6 @@
         document.getElementById('panel-' + tab).classList.add('active');
     }
 
-    // --- 种族选择 ---
     function selectRace(race, el) {
         currentRaceAdd = race;
         const group = document.getElementById('add-race-group');
@@ -442,14 +430,12 @@
         if (el) el.classList.add('selected');
     }
 
-    // --- 加减步进器 ---
     function stepValue(inputId, step) {
         const input = document.getElementById(inputId);
         let val = parseInt(input.value) || 0;
         input.value = val + step;
     }
 
-    // --- 计算境界逻辑 ---
     function getRealm(value) {
         if (value >= 0 && value <= 25) return '炼气初期';
         if (value > 25 && value <= 50) return '炼气中期';
@@ -470,28 +456,25 @@
         return '化神(超纲)';
     }
 
-    // --- 渲染修为榜列表 ---
     function renderList() {
         const listContainer = document.getElementById('user-list');
-        
+
         if (records.length === 0) {
             listContainer.innerHTML = '<div class="empty-tip">暂无修士信息，快去录入吧！</div>';
             return;
         }
 
-        // 按照修为值从大到小排序
         records.sort((a, b) => b.cultivation - a.cultivation);
 
         let html = '';
         records.forEach(user => {
             const realm = getRealm(user.cultivation);
-            
-            // 根据 trend 生成带颜色的箭头
+
             let trendHtml = '';
             if (user.trend === '↑') {
-                trendHtml = ` <span class="trend-up">↑</span>`;
+                trendHtml = ' <span class="trend-up">↑</span>';
             } else if (user.trend === '↓') {
-                trendHtml = ` <span class="trend-down">↓</span>`;
+                trendHtml = ' <span class="trend-down">↓</span>';
             }
 
             html += `
@@ -513,7 +496,6 @@
         listContainer.innerHTML = html;
     }
 
-    // --- 录入功能 ---
     function submitAdd() {
         const name = document.getElementById('add-name').value.trim();
         if (!name) return alert('请输入姓名！');
@@ -543,8 +525,7 @@
 
         saveData();
         alert('录入成功！');
-        
-        // 清空表单
+
         document.getElementById('add-name').value = '';
         document.getElementById('add-cultivation').value = '';
         document.getElementById('add-stone').value = '';
@@ -554,7 +535,6 @@
         document.getElementById('add-item4').value = '0';
     }
 
-    // --- 变更功能 ---
     function submitChange() {
         const name = document.getElementById('change-name').value.trim();
         if (!name) return alert('请输入要变更的姓名！');
@@ -569,35 +549,40 @@
         const cItem3 = parseInt(document.getElementById('change-item3').value) || 0;
         const cItem4 = parseInt(document.getElementById('change-item4').value) || 0;
 
-        // 记录变更前的修为与境界
-        const oldCultivation = records[index].cultivation;
+        const oldCultivation = Number(records[index].cultivation) || 0;
         const oldRealm = getRealm(oldCultivation);
         const newCultivation = Math.max(0, oldCultivation + cCul);
         const newRealm = getRealm(newCultivation);
 
-        // 对比境界高低，生成箭头标记
         const oldIdx = realmOrder.indexOf(oldRealm);
         const newIdx = realmOrder.indexOf(newRealm);
-        if (newIdx > oldIdx) {
-            records[index].trend = '↑'; // 境界提升
-        } else if (newIdx < oldIdx) {
-            records[index].trend = '↓'; // 境界降低
-        } else if (cCul !== 0) {
-            records[index].trend = '';  // 修为变了但没跨境界，清除旧箭头
+
+        let msg = '变更成功！';
+
+        // 只有修为发生变化时，才判断境界升降
+        if (cCul !== 0) {
+            if (newIdx > oldIdx) {
+                records[index].trend = '↑';
+                msg = `变更成功！境界提升：${oldRealm} → ${newRealm} ↑`;
+            } else if (newIdx < oldIdx) {
+                records[index].trend = '↓';
+                msg = `变更成功！境界降低：${oldRealm} → ${newRealm} ↓`;
+            } else {
+                records[index].trend = '';
+                msg = `变更成功！修为变为 ${newCultivation}，仍在【${newRealm}】，未跨境界。`;
+            }
         }
 
-        // 应用变更，并做非负处理
         records[index].cultivation = newCultivation;
-        records[index].stone = Math.max(0, records[index].stone + cStone);
-        records[index].item1 = Math.max(0, records[index].item1 + cItem1);
-        records[index].item2 = Math.max(0, records[index].item2 + cItem2);
-        records[index].item3 = Math.max(0, records[index].item3 + cItem3);
-        records[index].item4 = Math.max(0, records[index].item4 + cItem4);
+        records[index].stone = Math.max(0, (Number(records[index].stone) || 0) + cStone);
+        records[index].item1 = Math.max(0, (Number(records[index].item1) || 0) + cItem1);
+        records[index].item2 = Math.max(0, (Number(records[index].item2) || 0) + cItem2);
+        records[index].item3 = Math.max(0, (Number(records[index].item3) || 0) + cItem3);
+        records[index].item4 = Math.max(0, (Number(records[index].item4) || 0) + cItem4);
 
         saveData();
-        alert('变更成功！');
+        alert(msg);
 
-        // 重置变更表单
         document.getElementById('change-name').value = '';
         document.getElementById('change-cultivation').value = '0';
         document.getElementById('change-stone').value = '0';
@@ -607,7 +592,6 @@
         document.getElementById('change-item4').value = '0';
     }
 
-    // --- 清除功能 ---
     function submitDelete() {
         const name = document.getElementById('delete-name').value.trim();
         if (!name) return alert('请输入要清除的姓名！');
@@ -624,7 +608,6 @@
         }
     }
 
-    // --- 页面加载完毕后执行 ---
     window.onload = function() {
         loadData();
     };
